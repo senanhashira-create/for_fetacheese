@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>For Faten 💌</title>
+  <style>
+    :root{
+      --bg:#000;
+      --red:#ff2b2b;
+      --accent:#c10000;
+      --text:#fff;
+      --pixel-size:8px; /* change to make hearts bigger/smaller */
+    }
+    html,body{height:100%;margin:0;background:var(--bg);font-family: 'Press Start 2P', monospace, system-ui, -apple-system;}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px;box-sizing:border-box;text-align:center}
+    h1{color:var(--text);font-size:20px;margin:0 0 12px;line-height:1.2}
+    p.lead{color:var(--red);font-size:14px;margin:0 0 18px}
+    .sign{color:var(--text);opacity:0.9;margin-top:16px;font-size:12px}
+
+    /* pixel heart base (built with box-shadows) */
+    .heart{
+      width:var(--pixel-size);
+      height:var(--pixel-size);
+      position:absolute;
+      pointer-events:none;
+      transform-origin:center bottom;
+      image-rendering:pixelated;
+      filter:drop-shadow(0 0 6px rgba(193,0,0,0.5));
+    }
+    /* create a pixel-heart by layering box-shadows on a single tiny square */
+    .heart::after{
+      content:'';
+      display:block;
+      width:100%;height:100%;
+      background:var(--red);
+      box-shadow:
+        /* row -4 */  -4px -4px 0 0 var(--red), -3px -4px 0 0 var(--red), -2px -4px 0 0 transparent, -1px -4px 0 0 transparent, 0px -4px 0 0 transparent, 1px -4px 0 0 transparent, 2px -4px 0 0 var(--red), 3px -4px 0 0 var(--red),
+        /* row -3 */ -5px -3px 0 0 var(--red), -4px -3px 0 0 var(--red), -3px -3px 0 0 var(--red), -2px -3px 0 0 var(--red), -1px -3px 0 0 var(--red), 0px -3px 0 0 var(--red), 1px -3px 0 0 var(--red), 2px -3px 0 0 var(--red), 3px -3px 0 0 var(--red), 4px -3px 0 0 var(--red),
+        /* row -2 */ -5px -2px 0 0 var(--red), -4px -2px 0 0 var(--red), -3px -2px 0 0 var(--red), -2px -2px 0 0 var(--red), -1px -2px 0 0 var(--red), 0px -2px 0 0 var(--red), 1px -2px 0 0 var(--red), 2px -2px 0 0 var(--red), 3px -2px 0 0 var(--red), 4px -2px 0 0 var(--red),
+        /* row -1 */ -4px -1px 0 0 var(--red), -3px -1px 0 0 var(--red), -2px -1px 0 0 var(--red), -1px -1px 0 0 var(--red), 0px -1px 0 0 var(--red), 1px -1px 0 0 var(--red), 2px -1px 0 0 var(--red), 3px -1px 0 0 var(--red),
+        /* row 0 */ -3px 0 0 0 var(--red), -2px 0 0 0 var(--red), -1px 0 0 0 var(--red), 0px 0 0 0 var(--red), 1px 0 0 0 var(--red), 2px 0 0 0 var(--red),
+        /* row 1 */ -2px 1 0 0 var(--red), -1px 1 0 0 var(--red), 0px 1 0 0 var(--red), 1px 1 0 0 var(--red)
+      ;
+    }
+
+    /* heart animation */
+    @keyframes floatUp{
+      0%{transform:translateY(0) scale(1) rotate(0deg);opacity:1}
+      80%{opacity:0.9}
+      100%{transform:translateY(-140vh) scale(0.6) rotate(20deg);opacity:0}
+    }
+
+    /* control button */
+    .controls{position:fixed;left:16px;bottom:16px;z-index:9999}
+    .btn{background:#111;border:1px solid #330000;color:var(--text);padding:10px 12px;border-radius:10px;font-size:13px;backdrop-filter:blur(4px);box-shadow:0 4px 14px rgba(0,0,0,0.6);}
+    .btn:active{transform:translateY(1px)}
+
+    /* small responsive tweaks */
+    @media(min-width:600px){h1{font-size:24px} p.lead{font-size:16px}}
+  </style>
+<script type="text/javascript" id="www-widgetapi-script" src="For%20Faten%20%F0%9F%92%8C_files/www-widgetapi.js" async=""></script><script src="For%20Faten%20%F0%9F%92%8C_files/iframe_api"></script></head>
+<body>
+  <div class="wrap">
+    <h1>Faten, my heart — will you be my Valentine?</h1>
+    <p class="lead">❤️</p>
+    <div class="sign">— Sunny ❤️</div>
+  </div>
+
+  <!-- floating hearts container (hearts will be absolutely positioned in body) -->
+
+  <!-- Hidden YouTube player (replace VIDEO_ID below if you want a different track) -->
+  <iframe id="player" style="display:none" frameborder="0" allowfullscreen="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" title="YouTube video player" width="0" height="0" src="For%20Faten%20%F0%9F%92%8C_files/5qap5aO4i9A.htm"></iframe>
+
+  <!-- controls -->
+  <div class="controls">
+    <button id="playBtn" class="btn">Pause music</button>
+    <button id="muteBtn" class="btn" style="margin-left:8px">Mute</button>
+  </div>
+
+  <script>
+    /* Simple heart spawner */
+    const spawnInterval = 700; // ms between hearts
+    const maxHearts = 18;
+    let heartsCount = 0;
+    function spawnHeart(){
+      if(heartsCount > maxHearts) return;
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      const size = Math.random()*1.6 + 0.8; // scale multiplier
+      heart.style.width = `calc(var(--pixel-size) * ${size})`;
+      heart.style.height = `calc(var(--pixel-size) * ${size})`;
+      const left = Math.random()*90 + 5; // 5% to 95%
+      heart.style.left = left + 'vw';
+      heart.style.bottom = '-20px';
+      const dur = Math.random()*10 + 8; // seconds
+      const delay = Math.random()*1.5;
+      heart.style.animation = `floatUp ${dur}s linear ${delay}s forwards`;
+      heart.style.transform = `translateY(0) scale(${1 + Math.random()*0.4}) rotate(${(Math.random()-0.5)*30}deg)`;
+      document.body.appendChild(heart);
+      heartsCount++;
+      // remove after animation
+      setTimeout(()=>{ heart.remove(); heartsCount--; }, (dur+delay)*1000 + 200);
+    }
+
+    // spawn periodically
+    setInterval(spawnHeart, spawnInterval);
+
+    /* YouTube IFrame API player */
+    // Recommended: change VIDEO_ID to any lo-fi track you like.
+    const VIDEO_ID = 'kapFl-XkmJA&list=RDkapFl-XkmJA&start_radio=1'; // Updated music ID
+
+    // load YouTube API
+    let tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    let player;
+    function onYouTubeIframeAPIReady(){
+      player = new YT.Player('player', {
+        height: '0', width: '0',
+        videoId: VIDEO_ID,
+        playerVars: {
+          autoplay: 0, // start with user activation
+          controls: 0,
+          loop: 1,
+          playlist: VIDEO_ID,
+          modestbranding: 1,
+          iv_load_policy: 3,
+          rel: 0
+        },
+        events: {
+          'onReady': onPlayerReady
+        }
+      });
+    }
+
+    function onPlayerReady(){
+      // nothing: wait for user to press Play because browsers block autoplay with sound
+    }
+
+    // buttons
+    const playBtn = document.getElementById('playBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    playBtn.addEventListener('click', ()=>{
+      if(!player) return;
+      const state = player.getPlayerState();
+      // 1 = playing
+      if(state === 1){ player.pauseVideo(); playBtn.textContent = 'Play music'; }
+      else{ player.playVideo(); playBtn.textContent = 'Pause music'; }
+    });
+    muteBtn.addEventListener('click', ()=>{
+      if(!player) return;
+      if(player.isMuted()){ player.unMute(); muteBtn.textContent = 'Mute'; }
+      else{ player.mute(); muteBtn.textContent = 'Unmute'; }
+    });
+
+    // small accessibility: allow tapping anywhere to start music on first tap (mobile-friendly)
+    let firstTapDone = false;
+    function enableOnFirstTap(){
+      if(firstTapDone) return;
+      firstTapDone = true;
+      if(player){ player.playVideo(); playBtn.textContent = 'Pause music'; }
+      document.removeEventListener('touchstart', enableOnFirstTap);
+      document.removeEventListener('click', enableOnFirstTap);
+    }
+    document.addEventListener('touchstart', enableOnFirstTap, {passive:true});
+    document.addEventListener('click', enableOnFirstTap, {passive:true});
+
+    /* Optional: graceful fallback if YouTube API fails (keeps site silent) */
+    setTimeout(()=>{ if(!player){ /* nothing */ } }, 5000);
+  </script>
+
+  <!-- Tiny webfont to get the retro/pixel feel. It's okay if it fails — fallback is monospace. -->
+  <link href="For%20Faten%20%F0%9F%92%8C_files/css2.css" rel="stylesheet">
+
+
+<div class="heart" style="width: calc(var(--pixel-size) * 1.3898017411195274); height: calc(var(--pixel-size) * 1.3898017411195274); left: 33.4316vw; bottom: -20px; animation: 15.1894s linear 1.04533s forwards floatUp; transform: translateY(0px) scale(1.23588) rotate(-5.32864deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 1.1748101878447423); height: calc(var(--pixel-size) * 1.1748101878447423); left: 23.1846vw; bottom: -20px; animation: 16.0812s linear 1.42607s forwards floatUp; transform: translateY(0px) scale(1.06063) rotate(-9.10058deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 2.0229477760152568); height: calc(var(--pixel-size) * 2.0229477760152568); left: 20.2479vw; bottom: -20px; animation: 16.3371s linear 0.0931092s forwards floatUp; transform: translateY(0px) scale(1.17348) rotate(13.0024deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 0.9143422428088677); height: calc(var(--pixel-size) * 0.9143422428088677); left: 59.5594vw; bottom: -20px; animation: 9.91403s linear 0.968069s forwards floatUp; transform: translateY(0px) scale(1.29036) rotate(-0.395141deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 1.5072634231532769); height: calc(var(--pixel-size) * 1.5072634231532769); left: 60.704vw; bottom: -20px; animation: 17.3981s linear 1.01298s forwards floatUp; transform: translateY(0px) scale(1.15261) rotate(0.081505deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 1.10085970877254); height: calc(var(--pixel-size) * 1.10085970877254); left: 25.2869vw; bottom: -20px; animation: 11.7532s linear 0.40472s forwards floatUp; transform: translateY(0px) scale(1.0393) rotate(-11.1929deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 1.9481158954165652); height: calc(var(--pixel-size) * 1.9481158954165652); left: 17.9327vw; bottom: -20px; animation: 10.8261s linear 0.648118s forwards floatUp; transform: translateY(0px) scale(1.31049) rotate(13.2632deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 1.8453241008801178); height: calc(var(--pixel-size) * 1.8453241008801178); left: 49.6235vw; bottom: -20px; animation: 14.6929s linear 0.692337s forwards floatUp; transform: translateY(0px) scale(1.16429) rotate(-7.15617deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 2.056666105995549); height: calc(var(--pixel-size) * 2.056666105995549); left: 23.4705vw; bottom: -20px; animation: 14.9583s linear 0.183075s forwards floatUp; transform: translateY(0px) scale(1.09506) rotate(-5.06997deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 2.3918870200664717); height: calc(var(--pixel-size) * 2.3918870200664717); left: 21.2013vw; bottom: -20px; animation: 8.7732s linear 1.10809s forwards floatUp; transform: translateY(0px) scale(1.05271) rotate(5.43306deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 1.8497394032385366); height: calc(var(--pixel-size) * 1.8497394032385366); left: 27.32vw; bottom: -20px; animation: 11.5312s linear 0.456613s forwards floatUp; transform: translateY(0px) scale(1.27205) rotate(7.63591deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 1.3508074194438886); height: calc(var(--pixel-size) * 1.3508074194438886); left: 18.0603vw; bottom: -20px; animation: 10.165s linear 1.27884s forwards floatUp; transform: translateY(0px) scale(1.01952) rotate(7.43397deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 1.813595991376176); height: calc(var(--pixel-size) * 1.813595991376176); left: 44.8133vw; bottom: -20px; animation: 15.7866s linear 1.16627s forwards floatUp; transform: translateY(0px) scale(1.22601) rotate(5.11771deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 1.0491405513604504); height: calc(var(--pixel-size) * 1.0491405513604504); left: 55.261vw; bottom: -20px; animation: 12.0573s linear 0.953476s forwards floatUp; transform: translateY(0px) scale(1.13357) rotate(1.09254deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 2.3099992269710876); height: calc(var(--pixel-size) * 2.3099992269710876); left: 19.9736vw; bottom: -20px; animation: 17.2276s linear 1.48939s forwards floatUp; transform: translateY(0px) scale(1.26764) rotate(-6.83338deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 1.099958937883705); height: calc(var(--pixel-size) * 1.099958937883705); left: 30.4946vw; bottom: -20px; animation: 16.7751s linear 0.951838s forwards floatUp; transform: translateY(0px) scale(1.3691) rotate(7.87083deg);"></div><div class="heart" style="width: calc(var(--pixel-size) * 0.8632470405811827); height: calc(var(--pixel-size) * 0.8632470405811827); left: 13.0505vw; bottom: -20px; animation: 12.0455s linear 0.780468s forwards floatUp; transform: translateY(0px) scale(1.32761) rotate(0.876788deg);"></div></body></html>
